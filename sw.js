@@ -8,9 +8,9 @@
    - /tremorti/ is never touched (the network as before, fresh); Tremorti's own /tremorti/sw.js (scope /tremorti/) keeps working beside this one.
      Tremorti may also show its daily reminder through this registration (getRegistration() finds it first): a click on such a notification
      focuses an open Tremorti window or opens /tremorti/ (notificationclick below).
-   - The CDN files (MediaPipe's tasks-vision bundle and wasm, the hand model, Google Fonts, the CDN fallbacks of Matter / three) are cached at
+   - The CDN files (MediaPipe's tasks-vision bundle and wasm, the hand model, the CDN fallbacks of Matter / three) are cached at
      run time, stale-while-revalidate; the big immutable ones (.wasm, the .task model: versioned URLs) are not re-downloaded once cached. */
-const VERSION = 'grasp-2026-11-14f';
+const VERSION = 'grasp-2026-12-20a';
 const CACHE = 'grasp-shell-' + VERSION, RUNTIME = 'grasp-runtime-v1';
 const SHELL = ['/index.html', '/manifest.webmanifest', '/vendor/matter.min.js', '/vendor/three.min.js', '/vendor/GLTFLoader.js',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-192.png', '/icons/icon-maskable-512.png', '/icons/apple-touch-icon.png', '/icons/favicon-32.png',
@@ -36,6 +36,7 @@ const SHELL = ['/index.html', '/manifest.webmanifest', '/vendor/matter.min.js', 
   '/assets/quest/heroes/knight/kn_idle.webp', '/assets/quest/heroes/knight/kn_breath.webp',
   '/assets/quest/heroes/knight/kn_atk.webp', '/assets/quest/heroes/knight/kn_hurt.webp',
   '/assets/quest/fonts/suezone-latin.woff2', '/assets/quest/fonts/suezone-hebrew.woff2',
+  '/fonts/fredoka-latin.woff2', '/fonts/fredoka-hebrew.woff2', '/fonts/rubik-latin.woff2', '/fonts/rubik-hebrew.woff2',
   // the painted interface plates, and the border band the slicer measured off each one
   '/assets/quest/plates.json', '/assets/quest/plates/panel_quiet.webp', '/assets/quest/plates/panel_chosen.webp',
   '/assets/quest/plates/panel_locked.webp', '/assets/quest/plates/plaque.webp',
@@ -64,7 +65,7 @@ const SHELL = ['/index.html', '/manifest.webmanifest', '/vendor/matter.min.js', 
   '/assets/quest/relics/tea.webp', '/assets/quest/relics/map.webp', '/assets/quest/relics/star.webp', '/assets/quest/relics/magnet.webp',
   '/assets/quest/relics/egg.webp', '/assets/quest/relics/venom.webp'];
 const GAME = /^\/(strike|smash|slice|busy|shapes|sandbox|frenzy|duel|drums|bubbles|paint|stars|animals|colors|peekaboo|feed|puzzle|sand|sky|tama|tree|popit|spot|mix|quest|tachles|powder)\/?$/;
-const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'storage.googleapis.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
+const CDN = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'storage.googleapis.com'];
 const IMMUTABLE = /\.(wasm|task)(\?|$)/;
 let lastUpdate = 0; // when a new index.html was last cached (a page loaded before that runs the old one; it can ask)
 
